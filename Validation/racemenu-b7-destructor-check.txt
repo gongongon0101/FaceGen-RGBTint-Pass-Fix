@@ -1,0 +1,4 @@
+PASS: all 14 original b7 vtable entries verified; destructor indirect call reads PE header; header value exactly matches new crash target; 0.3.2 covers destructor plus six zero-RVA slots and retains per-slot rollback. This is static verification, not a game execution test.
+Header/crash target: 0x0000000300905A4D
+Unaffected slots 3/5/7/8/9/A/B were disassembled: native-base-material delegation or constant lighting type; no PE-header call found in those wrappers.
+Game-side methods reached by those wrappers remain untested.

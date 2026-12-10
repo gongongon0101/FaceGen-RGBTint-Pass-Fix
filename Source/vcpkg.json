@@ -1,0 +1,6 @@
+{
+  "name": "facegen-rgbtint-pass-fix",
+  "version-string": "0.2.1",
+  "dependencies": ["spdlog", "fmt", "directxtk", "directxmath", "rapidcsv"]
+}
+

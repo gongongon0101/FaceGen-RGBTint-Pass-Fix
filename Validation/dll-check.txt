@@ -1,0 +1,1 @@
+PASS: Windows DLL load, three SKSE exports, 0.3.2 metadata, Address Library v5 flags, 23 runtime Queries, null/editor/unsupported-runtime rejection. Supported-runtime game initialization and rendering were NOT executed.

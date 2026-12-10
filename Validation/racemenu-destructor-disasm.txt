@@ -1,0 +1,42 @@
+Microsoft (R) COFF/PE Dumper Version 14.44.35228.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file <work>\racemenu-b7\SKSE\Plugins\skee64.dll
+
+File Type: DLL
+
+??_EBSLightingShaderMaterialFacegenTint@RE@@UEAAPEAXI@Z:
+  00000001802AE5E0: mov         qword ptr [rsp+8],rbx
+  00000001802AE5E5: push        rdi
+  00000001802AE5E6: sub         rsp,20h
+  00000001802AE5EA: mov         edi,edx
+  00000001802AE5EC: mov         rbx,rcx
+  00000001802AE5EF: call        qword ptr [180000000h]
+  00000001802AE5F5: test        dil,1
+  00000001802AE5F9: je          00000001802AE625
+  00000001802AE5FB: test        dil,4
+  00000001802AE5FF: jne         00000001802AE618
+  00000001802AE601: mov         rcx,rbx
+  00000001802AE604: call        ?free@RE@@YAXPEAX@Z
+  00000001802AE609: nop
+  00000001802AE60A: mov         rax,rbx
+  00000001802AE60D: mov         rbx,qword ptr [rsp+30h]
+  00000001802AE612: add         rsp,20h
+  00000001802AE616: pop         rdi
+  00000001802AE617: ret
+  00000001802AE618: mov         edx,0B0h
+  00000001802AE61D: mov         rcx,rbx
+  00000001802AE620: call        ?__empty_global_delete@@YAXPEAX_K@Z
+  00000001802AE625: mov         rax,rbx
+  00000001802AE628: mov         rbx,qword ptr [rsp+30h]
+  00000001802AE62D: add         rsp,20h
+  00000001802AE631: pop         rdi
+  00000001802AE632: ret
+  00000001802AE633: CC CC CC CC CC CC CC CC CC CC CC CC CC           ﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌ
+??_EBSLightingShaderMaterialBase@RE@@UEAAPEAXI@Z:
+  00000001802AE640: mov         qword ptr [rsp+8],rbx
+
+  Summary
+
+      5F2000 .text

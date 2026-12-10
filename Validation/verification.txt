@@ -1,0 +1,8 @@
+Upstream header/database source: https://github.com/alandtse/CommonLibSSE-NG/tree/f49373ed922fde1dfbff0208f63a49bf8846c109
+Built library: unchanged original bundled CommonLibSSE-NG source snapshot 7.5.1.
+ABI compared: BSShader slots 2/3/4; BSShaderProperty GetRenderPasses slot 0x2A and material 0x78; BSRenderPass passEnum 0x18/next 0x28; material GetFeature slot 6.
+Database ID presence: 16 runtimes PASS. 1.7.104 database not available in this verification.
+Build: MSVC 19.44 x64 RelWithDebInfo, SE+AE ON / VR OFF. PASS.
+Game initialization, vtable contents, hooks and rendering: NOT TESTED.
+0.3.1: DLL build/load/export/23 Queries PASS. RaceMenu b7 repair: binary fingerprint and static analysis only. Native ID 254751 confirmed in 1.7.99 DB. In-game repair and CTD resolution NOT TESTED. See RaceMenu_b7_CTD_analysis.md.
+0.3.2: built and DLL checks PASS. Repair includes native deleting destructor (slot 0) plus six zero-RVA overrides. See RaceMenu_b7_CTD_followup.md. In-game repair and CTD resolution NOT TESTED.

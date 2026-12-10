@@ -1,0 +1,91 @@
+Runtime=1.5.16.0 executable=SkyrimSE.exe format=1 entries=794077
+ID=305261 RVA=0x187FBD8
+ID=304424 RVA=0x18773F0
+ID=100563 RVA=0x1308950
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.5.23.0 executable=SkyrimSE.exe format=1 entries=794170
+ID=305261 RVA=0x187FBD8
+ID=304424 RVA=0x18773F0
+ID=100563 RVA=0x1308CB0
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.5.3.0 executable=SkyrimSE.exe format=1 entries=791088
+ID=305261 RVA=0x1876E58
+ID=304424 RVA=0x186E670
+ID=100563 RVA=0x12FCE40
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.5.39.0 executable=SkyrimSE.exe format=1 entries=794826
+ID=305261 RVA=0x1880E38
+ID=304424 RVA=0x1878650
+ID=100563 RVA=0x1309780
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.5.50.0 executable=SkyrimSE.exe format=1 entries=796102
+ID=305261 RVA=0x1880EB8
+ID=304424 RVA=0x18786D0
+ID=100563 RVA=0x13093F0
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.5.53.0 executable=SkyrimSE.exe format=1 entries=796102
+ID=305261 RVA=0x1880EB8
+ID=304424 RVA=0x18786D0
+ID=100563 RVA=0x13093F0
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.5.62.0 executable=SkyrimSE.exe format=1 entries=796102
+ID=305261 RVA=0x1880EB8
+ID=304424 RVA=0x18786D0
+ID=100563 RVA=0x13093F0
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.5.73.0 executable=SkyrimSE.exe format=1 entries=778812
+ID=305261 RVA=0x1864E78
+ID=304424 RVA=0x185C690
+ID=100563 RVA=0x12F1B70
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.5.80.0 executable=SkyrimSE.exe format=1 entries=778812
+ID=305261 RVA=0x1864E78
+ID=304424 RVA=0x185C690
+ID=100563 RVA=0x12F1B70
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.5.97.0 executable=SkyrimSE.exe format=1 entries=778674
+ID=305261 RVA=0x1864DE8
+ID=304424 RVA=0x185C600
+ID=100563 RVA=0x12F2020
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.6.1130.0 executable=SkyrimSE.exe format=2 entries=428175
+ID=255053 RVA=0x1AB40E0
+ID=254668 RVA=0x1AAB558
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.6.1170.0 executable=SkyrimSE.exe format=2 entries=428461
+ID=255053 RVA=0x1ABE4C0
+ID=254668 RVA=0x1AB5938
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.6.1179.0 executable=SkyrimSE.exe format=2 entries=428510
+ID=255053 RVA=0x1ABF4A0
+ID=254668 RVA=0x1AB68E8
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.6.353.0 executable=SkyrimSE.exe format=2 entries=415925
+ID=255053 RVA=0x1971110
+ID=254668 RVA=0x1968588
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.6.629.0 executable=SkyrimSE.exe format=2 entries=416339
+ID=255053 RVA=0x196EE60
+ID=254668 RVA=0x19662D8
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+Runtime=1.7.99.0 executable=SkyrimSE.exe format=5 entries=565073
+ID=255053 RVA=0x1B47400
+ID=254668 RVA=0x1B3E848
+PASS: required IDs exist with nonzero RVAs; this does not verify live game vtable contents.
+
+

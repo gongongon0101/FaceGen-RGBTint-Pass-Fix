@@ -1,0 +1,8 @@
+build/
+out/
+*.dll
+*.pdb
+*.exp
+*.lib
+*.zip
+!Source/CommonLibSSE-NG-source.zip

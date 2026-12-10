@@ -1,0 +1,158 @@
+Microsoft (R) COFF/PE Dumper Version 14.44.35228.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file <work>\racemenu-b7\SKSE\Plugins\skee64.dll
+
+File Type: DLL
+
+?DoIsCopy@BSLightingShaderMaterialBase@RE@@UEAA_NPEAVBSShaderMaterial@2@@Z:
+  00000001803BD770: mov         qword ptr [rsp+8],rbx
+  00000001803BD775: push        rdi
+  00000001803BD776: sub         rsp,20h
+  00000001803BD77A: mov         rdi,rcx
+  00000001803BD77D: mov         qword ptr [rsp+40h],3E311h
+  00000001803BD786: lea         rcx,[rsp+40h]
+  00000001803BD78B: mov         rbx,rdx
+  00000001803BD78E: call        ?address@VariantID@REL@@QEBA_KXZ
+  00000001803BD793: mov         rdx,rbx
+  00000001803BD796: mov         rcx,rdi
+  00000001803BD799: mov         rbx,qword ptr [rsp+30h]
+  00000001803BD79E: add         rsp,20h
+  00000001803BD7A2: pop         rdi
+  00000001803BD7A3: jmp         qword ptr [rax+18h]
+  00000001803BD7A7: CC CC CC CC CC CC CC CC CC                       ﾌﾌﾌﾌﾌﾌﾌﾌﾌ
+?ComputeCRC32@BSLightingShaderMaterialBase@RE@@UEAAII@Z:
+  00000001803BD7B0: mov         qword ptr [rsp+8],rbx
+  00000001803BD7B5: push        rdi
+  00000001803BD7B6: sub         rsp,20h
+  00000001803BD7BA: mov         rdi,rcx
+  00000001803BD7BD: mov         qword ptr [rsp+40h],3E311h
+  00000001803BD7C6: lea         rcx,[rsp+40h]
+  00000001803BD7CB: mov         ebx,edx
+  00000001803BD7CD: call        ?address@VariantID@REL@@QEBA_KXZ
+  00000001803BD7D2: mov         edx,ebx
+  00000001803BD7D4: mov         rcx,rdi
+  00000001803BD7D7: mov         rbx,qword ptr [rsp+30h]
+  00000001803BD7DC: add         rsp,20h
+  00000001803BD7E0: pop         rdi
+  00000001803BD7E1: jmp         qword ptr [rax+20h]
+  00000001803BD7E5: CC CC CC CC CC CC CC CC CC CC CC                 ﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌ
+?GetDefault@BSLightingShaderMaterialBase@RE@@UEAAPEAVBSShaderMaterial@2@XZ:
+  00000001803BD7F0: push        rbx
+  00000001803BD7F2: sub         rsp,20h
+  00000001803BD7F6: mov         rbx,rcx
+  00000001803BD7F9: mov         qword ptr [rsp+38h],3E311h
+  00000001803BD802: lea         rcx,[rsp+38h]
+  00000001803BD807: call        ?address@VariantID@REL@@QEBA_KXZ
+  00000001803BD80C: mov         rcx,rbx
+  00000001803BD80F: add         rsp,20h
+  00000001803BD813: pop         rbx
+  00000001803BD814: jmp         qword ptr [rax+28h]
+  00000001803BD818: CC CC CC CC CC CC CC CC                          ﾌﾌﾌﾌﾌﾌﾌﾌ
+?GetFeature@BSLightingShaderMaterialBase@RE@@UEBA?AW4Feature@BSShaderMaterial@2@XZ:
+  00000001803BD820: xor         eax,eax
+  00000001803BD822: ret
+  00000001803BD823: CC CC CC CC CC CC CC CC CC CC CC CC CC           ﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌ
+?GetType@BSLightingShaderMaterialBase@RE@@UEBA?AW4Type@BSShaderMaterial@2@XZ:
+  00000001803BD830: mov         eax,2
+  00000001803BD835: ret
+  00000001803BD836: CC CC CC CC CC CC CC CC CC CC                    ﾌﾌﾌﾌﾌﾌﾌﾌﾌﾌ
+?OnLoadTextureSet@BSLightingShaderMaterialBase@RE@@UEAAX_KPEAVBSTextureSet@2@@Z:
+  00000001803BD840: mov         qword ptr [rsp+8],rbx
+  00000001803BD845: mov         qword ptr [rsp+10h],rsi
+  00000001803BD84A: push        rdi
+  00000001803BD84B: sub         rsp,20h
+  00000001803BD84F: mov         rsi,rcx
+  00000001803BD852: mov         qword ptr [rsp+48h],3E311h
+  00000001803BD85B: lea         rcx,[rsp+48h]
+  00000001803BD860: mov         rbx,r8
+  00000001803BD863: mov         rdi,rdx
+  00000001803BD866: call        ?address@VariantID@REL@@QEBA_KXZ
+  00000001803BD86B: mov         r8,rbx
+  00000001803BD86E: mov         rdx,rdi
+  00000001803BD871: mov         rcx,rsi
+  00000001803BD874: mov         rbx,qword ptr [rsp+30h]
+  00000001803BD879: mov         rsi,qword ptr [rsp+38h]
+  00000001803BD87E: add         rsp,20h
+  00000001803BD882: pop         rdi
+  00000001803BD883: jmp         qword ptr [rax+40h]
+  00000001803BD887: CC CC CC CC CC CC CC CC CC                       ﾌﾌﾌﾌﾌﾌﾌﾌﾌ
+?ClearTextures@BSLightingShaderMaterialBase@RE@@UEAAXXZ:
+  00000001803BD890: push        rbx
+  00000001803BD892: sub         rsp,20h
+  00000001803BD896: mov         rbx,rcx
+  00000001803BD899: mov         qword ptr [rsp+38h],3E311h
+  00000001803BD8A2: lea         rcx,[rsp+38h]
+  00000001803BD8A7: call        ?address@VariantID@REL@@QEBA_KXZ
+  00000001803BD8AC: mov         rcx,rbx
+  00000001803BD8AF: add         rsp,20h
+  00000001803BD8B3: pop         rbx
+  00000001803BD8B4: jmp         qword ptr [rax+48h]
+  00000001803BD8B8: CC CC CC CC CC CC CC CC                          ﾌﾌﾌﾌﾌﾌﾌﾌ
+?ReceiveValuesFromRootMaterial@BSLightingShaderMaterialBase@RE@@UEAAX_N0000@Z:
+  00000001803BD8C0: push        rbx
+  00000001803BD8C2: push        rbp
+  00000001803BD8C3: push        rsi
+  00000001803BD8C4: push        rdi
+  00000001803BD8C5: sub         rsp,48h
+  00000001803BD8C9: mov         rbp,rcx
+  00000001803BD8CC: mov         qword ptr [rsp+30h],3E311h
+  00000001803BD8D5: lea         rcx,[rsp+30h]
+  00000001803BD8DA: movzx       ebx,r9b
+  00000001803BD8DE: movzx       edi,r8b
+  00000001803BD8E2: movzx       esi,dl
+  00000001803BD8E5: call        ?address@VariantID@REL@@QEBA_KXZ
+  00000001803BD8EA: movzx       r10d,byte ptr [rsp+98h]
+  00000001803BD8F3: movzx       r9d,bl
+  00000001803BD8F7: mov         byte ptr [rsp+98h],r10b
+  00000001803BD8FF: movzx       r8d,dil
+  00000001803BD903: movzx       r10d,byte ptr [rsp+90h]
+  00000001803BD90C: movzx       edx,sil
+  00000001803BD910: mov         rcx,rbp
+  00000001803BD913: mov         byte ptr [rsp+90h],r10b
+  00000001803BD91B: add         rsp,48h
+  00000001803BD91F: pop         rdi
+  00000001803BD920: pop         rsi
+  00000001803BD921: pop         rbp
+  00000001803BD922: pop         rbx
+  00000001803BD923: jmp         qword ptr [rax+50h]
+  00000001803BD927: CC CC CC CC CC CC CC CC CC                       ﾌﾌﾌﾌﾌﾌﾌﾌﾌ
+?GetTextures@BSLightingShaderMaterialBase@RE@@UEAAIPEAPEAVNiSourceTexture@2@@Z:
+  00000001803BD930: mov         qword ptr [rsp+8],rbx
+  00000001803BD935: push        rdi
+  00000001803BD936: sub         rsp,20h
+  00000001803BD93A: mov         rdi,rcx
+  00000001803BD93D: mov         qword ptr [rsp+40h],3E311h
+  00000001803BD946: lea         rcx,[rsp+40h]
+  00000001803BD94B: mov         rbx,rdx
+  00000001803BD94E: call        ?address@VariantID@REL@@QEBA_KXZ
+  00000001803BD953: mov         rdx,rbx
+  00000001803BD956: mov         rcx,rdi
+  00000001803BD959: mov         rbx,qword ptr [rsp+30h]
+  00000001803BD95E: add         rsp,20h
+  00000001803BD962: pop         rdi
+  00000001803BD963: jmp         qword ptr [rax+58h]
+  00000001803BD967: CC CC CC CC CC CC CC CC CC                       ﾌﾌﾌﾌﾌﾌﾌﾌﾌ
+?SaveBinary@BSLightingShaderMaterialBase@RE@@UEAAXAEAVNiStream@2@@Z:
+  00000001803BD970: mov         qword ptr [rsp+8],rbx
+  00000001803BD975: push        rdi
+  00000001803BD976: sub         rsp,20h
+  00000001803BD97A: mov         rdi,rcx
+  00000001803BD97D: mov         qword ptr [rsp+40h],3E311h
+  00000001803BD986: lea         rcx,[rsp+40h]
+  00000001803BD98B: mov         rbx,rdx
+  00000001803BD98E: call        ?address@VariantID@REL@@QEBA_KXZ
+  00000001803BD993: mov         rdx,rbx
+  00000001803BD996: mov         rcx,rdi
+  00000001803BD999: mov         rbx,qword ptr [rsp+30h]
+  00000001803BD99E: add         rsp,20h
+  00000001803BD9A2: pop         rdi
+  00000001803BD9A3: jmp         qword ptr [rax+60h]
+  00000001803BD9A7: CC CC CC CC CC CC CC CC CC                       ﾌﾌﾌﾌﾌﾌﾌﾌﾌ
+?LoadBinary@BSLightingShaderMaterialBase@RE@@UEAAXAEAVNiStream@2@@Z:
+  00000001803BD9B0: mov         qword ptr [rsp+8],rbx
+
+  Summary
+
+      5F2000 .text

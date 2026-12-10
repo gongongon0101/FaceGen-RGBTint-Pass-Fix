@@ -1,0 +1,1 @@
+PASS: original rendering helpers/thunks and install() match 0.3.0. 0.3.2 adds the targeted seven-slot RaceMenu b7 repair.
