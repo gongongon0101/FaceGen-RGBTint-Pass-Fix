@@ -45,3 +45,5 @@ vcpkgのbaselineは固定していないため、新規取得時は依存パッ�
 同じツールチェーンで再ビルド。RaceMenu b7の局所的なvtable修復を追加しました。仮想関数の置換元はゲーム本体のRGBTint材質vtable（AE ID 254751）。対象確認と未検証事項はValidation/RaceMenu_b7_CTD_analysis.mdを参照。
 
 0.3.2: same build procedure. Added deleting-destructor slot 0 and per-slot rollback originals. See Validation/RaceMenu_b7_CTD_followup.md.
+
+0.3.3: same build procedure. SKSE::Init now reserves a 128-byte trampoline for the UpdatePlayerTints entry hook (SE 51521 / AE 52396). See Validation/tint-guard-check-1.6.1130.txt.

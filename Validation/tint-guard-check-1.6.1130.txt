@@ -1,0 +1,5 @@
+﻿runtime=1.6.1130.0 id=52396 rva=0x954F30
+prologue=40 53 48 83 ec 50 copied=6
+store [reg+0xA0] at +0x130: 48 89 83 a0 00 00 00; lock xadd at +0x141
+PASS: guard would install (fingerprint + relocatable prologue). Static check only; game execution not tested.
+crash 1.6.1170: 0x954C21-0x954AE0 = 0x141

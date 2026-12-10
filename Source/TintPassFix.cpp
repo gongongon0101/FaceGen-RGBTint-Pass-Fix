@@ -6,6 +6,7 @@
 #include <atomic>
 #include <array>
 #include <cstddef>
+#include <cstring>
 #include <limits>
 
 using namespace REL::literals;
@@ -15,7 +16,7 @@ using namespace REL::literals;
 // Use PluginVersionData so unused compatibleVersions entries are zero-initialized.
 SKSE_PLUGIN_VERSION = [] {
     SKSE::PluginVersionData version;
-    version.PluginVersion("0.3.2.0"_v);
+    version.PluginVersion("0.3.3.0"_v);
     version.PluginName("FaceGenTintPassFix");
     version.AuthorName("houseCARL");
     version.UsesNoStructs();  // No dependence on structures changed at 1.6.629.
@@ -48,7 +49,7 @@ SKSE_PLUGIN_QUERY(const SKSE::QueryInterface* skse, SKSE::PluginInfo* info)
     }
     info->infoVersion = SKSE::PluginInfo::kVersion;
     info->name = "FaceGenTintPassFix";
-    info->version = "0.3.2.0"_v.pack();
+    info->version = "0.3.3.0"_v.pack();
     return supportedRuntime(skse);
 }
 
@@ -325,12 +326,176 @@ void install()
     record("ACTIVE runtime={} FaceGen technique/material mismatch repair", REL::Module::get().version().string());
 }
 
+// 0.3.3: UpdatePlayerTints (SE 51521 / AE 52396), reached from
+// Game.UpdateTintMaskColors through SKSE's SKSETaskUpdateTintMasks, stores the
+// regenerated "Player face tint" texture at material+0xA0 without checking the
+// material type. On BSLightingShaderMaterialFacegenTint that offset is tintColor,
+// so the old "texture" released there is two floats and the game crashes.
+// When the player's face material is RGBTint, skip the texture store and write
+// the actor base skin color into tintColor instead.
+namespace TintGuard {
+static_assert(offsetof(RE::BSLightingShaderMaterialFacegenTint, tintColor) == 0xA0);
+
+using Fn = std::uint64_t (*)();
+Fn original{};
+std::atomic<bool> guardActive{ false };
+
+RE::BSLightingShaderMaterialFacegenTint* playerRGBTintFace(RE::PlayerCharacter* player)
+{
+    // Same lookup as the game function: face head part, found by editor ID
+    // under the skinned face node, BSLightingShaderProperty exactly.
+    auto* object = player->GetHeadPartObject(RE::BGSHeadPart::HeadPartType::kFace);
+    auto* geometry = object ? object->AsGeometry() : nullptr;
+    auto* property = geometry ? geometry->lightingShaderProp_cast() : nullptr;
+    auto* material = property ? property->material : nullptr;
+    if (!material || material->GetFeature() != RE::BSShaderMaterial::Feature::kFaceGenRGBTint) {
+        return nullptr;
+    }
+    return static_cast<RE::BSLightingShaderMaterialFacegenTint*>(material);
+}
+
+std::uint64_t updatePlayerTints()
+{
+    auto* player = RE::PlayerCharacter::GetSingleton();
+    if (player) {
+        if (auto* tint = playerRGBTintFace(player)) {
+            auto* npc = player->GetActorBase();
+            if (npc) {
+                const auto& c = npc->bodyTintColor;
+                tint->tintColor = RE::NiColor(c.red / 255.0f, c.green / 255.0f, c.blue / 255.0f);
+                record("TINT_UPDATE_GUARD skipped face texture store on RGBTint material={:X} tint={},{},{}",
+                    reinterpret_cast<std::uintptr_t>(tint), c.red, c.green, c.blue);
+            } else {
+                record("TINT_UPDATE_GUARD skipped face texture store on RGBTint material={:X} no actor base",
+                    reinterpret_cast<std::uintptr_t>(tint));
+            }
+            return 0;
+        }
+    }
+    return original();
+}
+
+// Instructions accepted in the copied prologue: no RIP-relative operands and
+// no branches, so they behave identically when executed from the stub.
+std::size_t instructionLength(const std::uint8_t* p)
+{
+    if (p[0] >= 0x53 && p[0] <= 0x57 && p[0] != 0x54) {
+        return 1;  // push rbx/rbp/rsi/rdi
+    }
+    if (p[0] == 0x40 && p[1] >= 0x53 && p[1] <= 0x57 && p[1] != 0x54) {
+        return 2;  // REX push rbx/rbp/rsi/rdi
+    }
+    if (p[0] == 0x41 && p[1] >= 0x54 && p[1] <= 0x57) {
+        return 2;  // push r12-r15
+    }
+    if (p[0] == 0x48 && p[1] == 0x83 && p[2] == 0xEC) {
+        return 4;  // sub rsp, imm8
+    }
+    if (p[0] == 0x48 && p[1] == 0x81 && p[2] == 0xEC) {
+        return 7;  // sub rsp, imm32
+    }
+    if ((p[0] == 0x48 && p[1] == 0x8B && p[2] == 0xC4) || (p[0] == 0x4C && p[1] == 0x8B && p[2] == 0xDC)) {
+        return 3;  // mov rax, rsp / mov r11, rsp
+    }
+    if (p[0] == 0x48 && p[1] == 0x89 && (p[2] & 0xC7) == 0x44 && p[3] == 0x24) {
+        return 5;  // mov [rsp+imm8], r64
+    }
+    if (p[0] == 0x48 && p[1] == 0x89 && (p[2] & 0xC7) == 0x40) {
+        return 4;  // mov [rax+imm8], r64
+    }
+    return 0;
+}
+
+bool fingerprint(const std::uint8_t* code)
+{
+    // Expect a store of rax to [reg+0xA0] followed by the lock xadd release.
+    for (std::size_t i = 0; i < 0x200; ++i) {
+        const auto* p = code + i;
+        if (p[0] == 0x48 && p[1] == 0x89 && (p[2] & 0xF8) == 0x80 && p[2] != 0x84 &&
+            p[3] == 0xA0 && p[4] == 0 && p[5] == 0 && p[6] == 0) {
+            for (std::size_t j = i + 7; j < i + 0x40; ++j) {
+                if (code[j] == 0xF0 && code[j + 1] == 0x0F && code[j + 2] == 0xC1) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+void writeAbsoluteJump(std::uint8_t* at, std::uintptr_t to)
+{
+    at[0] = 0xFF;
+    at[1] = 0x25;
+    std::memset(at + 2, 0, 4);
+    std::memcpy(at + 6, &to, sizeof(to));
+}
+
+void install()
+{
+    REL::Relocation<std::uintptr_t> target{ REL::RelocationID(51521, 52396) };
+    const auto entry = target.address();
+    auto* code = reinterpret_cast<std::uint8_t*>(entry);
+    record("TINT_GUARD_TARGET rva={:X}", entry - reinterpret_cast<std::uintptr_t>(GetModuleHandleW(nullptr)));
+    if (!executable(entry)) {
+        record("TINT_GUARD_INACTIVE target not executable");
+        return;
+    }
+    if (!fingerprint(code)) {
+        record("TINT_GUARD_INACTIVE target code does not match the face tint texture store");
+        return;
+    }
+    std::size_t length = 0;
+    while (length < 5) {
+        const auto size = instructionLength(code + length);
+        if (!size) {
+            record("TINT_GUARD_INACTIVE unexpected prologue byte={:02X} offset={}", code[length], length);
+            return;
+        }
+        length += size;
+    }
+    auto& trampoline = SKSE::GetTrampoline();
+    if (trampoline.free_size() < length + 28) {
+        record("TINT_GUARD_INACTIVE trampoline space");
+        return;
+    }
+    auto* stub = static_cast<std::uint8_t*>(trampoline.allocate(length + 14));
+    std::memcpy(stub, code, length);
+    writeAbsoluteJump(stub + length, entry + length);
+    auto* relay = static_cast<std::uint8_t*>(trampoline.allocate(14));
+    writeAbsoluteJump(relay, reinterpret_cast<std::uintptr_t>(&updatePlayerTints));
+    const auto displacement = reinterpret_cast<std::intptr_t>(relay) - static_cast<std::intptr_t>(entry + 5);
+    if (displacement < (std::numeric_limits<std::int32_t>::min)() || displacement > (std::numeric_limits<std::int32_t>::max)()) {
+        record("TINT_GUARD_INACTIVE relay out of rel32 range");
+        return;
+    }
+    original = reinterpret_cast<Fn>(stub);
+    DWORD old{};
+    if (!VirtualProtect(code, length, PAGE_EXECUTE_READWRITE, &old)) {
+        record("TINT_GUARD_INACTIVE VirtualProtect failed");
+        return;
+    }
+    std::array<std::uint8_t, 16> patch{};
+    patch.fill(0x90);
+    patch[0] = 0xE9;
+    const auto rel = static_cast<std::int32_t>(displacement);
+    std::memcpy(patch.data() + 1, &rel, sizeof(rel));
+    std::memcpy(code, patch.data(), length);
+    DWORD ignored{};
+    VirtualProtect(code, length, old, &ignored);
+    FlushInstructionCache(GetCurrentProcess(), code, length);
+    guardActive = true;
+    record("TINT_GUARD_ACTIVE prologueBytes={}", length);
+}
+}
+
 void message(SKSE::MessagingInterface::Message* m)
 {
     if (m && m->type == SKSE::MessagingInterface::kDataLoaded) {
         repairRaceMenuB7();
         install();
-        record("DATA_LOADED active={}", active.load());
+        TintGuard::install();
+        record("DATA_LOADED active={} tintGuard={}", active.load(), TintGuard::guardActive.load());
     }
 }
 }
@@ -340,7 +505,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
     if (!supportedRuntime(skse)) {
         return false;
     }
-    SKSE::Init(skse, { .log = false });
+    SKSE::Init(skse, { .log = false, .trampoline = true, .trampolineSize = 128 });
     auto dir = SKSE::log::log_directory();
     if (!dir) {
         return false;
@@ -350,7 +515,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
         auto sink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(filename.string(), 1024 * 1024, 2, true);
         Fix::log = std::make_shared<spdlog::logger>("fix", sink);
         Fix::log->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [thread %t] %v");
-        Fix::record("START version=0.3.2 runtime={}", skse->RuntimeVersion().string());
+        Fix::record("START version=0.3.3 runtime={}", skse->RuntimeVersion().string());
         return SKSE::GetMessagingInterface()->RegisterListener(Fix::message);
     } catch (...) {
         return false;

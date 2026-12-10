@@ -1,0 +1,192 @@
+
+Dump of file SkyrimSE.exe 1.6.1130 (ID 52396)
+
+File Type: EXECUTABLE IMAGE
+
+  0000000140954F30: push        rbx
+  0000000140954F32: sub         rsp,50h
+  0000000140954F36: mov         qword ptr [rsp+20h],0FFFFFFFFFFFFFFFEh
+  0000000140954F3F: xorps       xmm0,xmm0
+  0000000140954F42: movdqu      xmmword ptr [rsp+28h],xmm0
+  0000000140954F48: mov         dword ptr [rsp+38h],0
+  0000000140954F50: lea         rcx,[rsp+40h]
+  0000000140954F55: call        0000000140CC1BB0
+  0000000140954F5A: nop
+  0000000140954F5B: mov         rcx,qword ptr [000000014316E198h]
+  0000000140954F62: call        000000014068B6A0
+  0000000140954F67: mov         rcx,rax
+  0000000140954F6A: lea         rdx,[rsp+28h]
+  0000000140954F6F: call        00000001403BC810
+  0000000140954F74: xor         ecx,ecx
+  0000000140954F76: mov         r8d,dword ptr [rsp+40h]
+  0000000140954F7B: test        r8d,r8d
+  0000000140954F7E: je          00000001409550A8
+  0000000140954F84: mov         rdx,qword ptr [rsp+30h]
+  0000000140954F89: nop         dword ptr [rax+0000000000000000h]
+  0000000140954F90: mov         rbx,qword ptr [rdx+rcx*8]
+  0000000140954F94: cmp         dword ptr [rbx+6Ch],1
+  0000000140954F98: je          0000000140954FA6
+  0000000140954F9A: inc         ecx
+  0000000140954F9C: cmp         ecx,r8d
+  0000000140954F9F: jb          0000000140954F90
+  0000000140954FA1: jmp         00000001409550AD
+  0000000140954FA6: mov         rcx,qword ptr [000000014316E198h]
+  0000000140954FAD: mov         rax,qword ptr [rcx]
+  0000000140954FB0: call        qword ptr [rax+0000000000000308h]
+  0000000140954FB6: lea         rdx,[rbx+0000000000000118h]
+  0000000140954FBD: mov         r8b,1
+  0000000140954FC0: mov         rcx,rax
+  0000000140954FC3: call        0000000140E13DE0
+  0000000140954FC8: test        rax,rax
+  0000000140954FCB: je          00000001409550A8
+  0000000140954FD1: mov         rdx,qword ptr [rax]
+  0000000140954FD4: mov         rcx,rax
+  0000000140954FD7: call        qword ptr [rdx+48h]
+  0000000140954FDA: test        rax,rax
+  0000000140954FDD: je          00000001409550A8
+  0000000140954FE3: mov         rbx,qword ptr [rax+0000000000000128h]
+  0000000140954FEA: test        rbx,rbx
+  0000000140954FED: je          00000001409550A8
+  0000000140954FF3: mov         rax,qword ptr [rbx]
+  0000000140954FF6: mov         rcx,rbx
+  0000000140954FF9: call        qword ptr [rax+10h]
+  0000000140954FFC: lea         rcx,[0000000143311C50h]
+  0000000140955003: cmp         rax,rcx
+  0000000140955006: jne         00000001409550A8
+  000000014095500C: mov         rbx,qword ptr [rbx+78h]
+  0000000140955010: mov         rcx,qword ptr [000000014316E198h]
+  0000000140955017: add         rcx,0B18h
+  000000014095501E: call        000000014072D010
+  0000000140955023: xor         edx,edx
+  0000000140955025: mov         rcx,rax
+  0000000140955028: call        0000000140435020
+  000000014095502D: test        al,al
+  000000014095502F: je          00000001409550A8
+  0000000140955031: lea         rdx,[00000001418F6350h]
+  0000000140955038: lea         rcx,[rsp+70h]
+  000000014095503D: call        0000000140CE7D90
+  0000000140955042: nop
+  0000000140955043: mov         rcx,rax
+  0000000140955046: call        0000000140D2A900
+  000000014095504B: mov         rcx,qword ptr [rbx+00000000000000A0h]
+  0000000140955052: cmp         rcx,rax
+  0000000140955055: je          0000000140955082
+  0000000140955057: test        rax,rax
+  000000014095505A: je          0000000140955060
+  000000014095505C: lock inc    dword ptr [rax+8]
+  0000000140955060: mov         qword ptr [rbx+00000000000000A0h],rax
+  0000000140955067: test        rcx,rcx
+  000000014095506A: je          0000000140955082
+  000000014095506C: mov         eax,0FFFFFFFFh
+  0000000140955071: lock xadd   dword ptr [rcx+8],eax
+  0000000140955076: cmp         eax,1
+  0000000140955079: jne         0000000140955082
+  000000014095507B: mov         rax,qword ptr [rcx]
+  000000014095507E: call        qword ptr [rax+8]
+  0000000140955081: nop
+  0000000140955082: lea         rcx,[rsp+70h]
+  0000000140955087: call        0000000140CE7F00
+  000000014095508C: mov         rbx,qword ptr [rbx+00000000000000A0h]
+  0000000140955093: mov         edx,0Fh
+  0000000140955098: lea         rcx,[000000014326F440h]
+  000000014095509F: call        0000000140E43D20
+  00000001409550A4: mov         qword ptr [rbx+48h],rax
+  00000001409550A8: mov         rdx,qword ptr [rsp+30h]
+  00000001409550AD: test        rdx,rdx
+  00000001409550B0: je          00000001409550C4
+  00000001409550B2: lea         rcx,[rsp+28h]
+  00000001409550B7: call        0000000140CC2430
+  00000001409550BC: mov         dword ptr [rsp+40h],0
+  00000001409550C4: lea         rcx,[rsp+40h]
+  00000001409550C9: call        0000000140CC1EE0
+  00000001409550CE: nop
+  00000001409550CF: add         rsp,50h
+  00000001409550D3: pop         rbx
+  00000001409550D4: ret
+  00000001409550D5: int         3
+  00000001409550D6: int         3
+  00000001409550D7: int         3
+  00000001409550D8: int         3
+  00000001409550D9: int         3
+  00000001409550DA: int         3
+  00000001409550DB: int         3
+  00000001409550DC: int         3
+  00000001409550DD: int         3
+  00000001409550DE: int         3
+  00000001409550DF: int         3
+  00000001409550E0: mov         rax,rsp
+  00000001409550E3: push        rsi
+  00000001409550E4: push        rdi
+  00000001409550E5: push        r12
+  00000001409550E7: push        r14
+  00000001409550E9: push        r15
+  00000001409550EB: sub         rsp,50h
+  00000001409550EF: mov         qword ptr [rax-58h],0FFFFFFFFFFFFFFFEh
+  00000001409550F7: mov         qword ptr [rax+8],rbx
+  00000001409550FB: mov         qword ptr [rax+10h],rbp
+  00000001409550FF: mov         r12,rdx
+  0000000140955102: xorps       xmm0,xmm0
+  0000000140955105: movdqu      xmmword ptr [rax-50h],xmm0
+  000000014095510A: mov         dword ptr [rax-40h],0
+  0000000140955111: lea         rcx,[rax-38h]
+  0000000140955115: call        0000000140CC1BB0
+  000000014095511A: nop
+  000000014095511B: mov         rcx,qword ptr [000000014316E198h]
+  0000000140955122: call        000000014068B6A0
+  0000000140955127: mov         rcx,rax
+  000000014095512A: lea         rdx,[rsp+28h]
+  000000014095512F: call        00000001403BC810
+  0000000140955134: xor         ecx,ecx
+  0000000140955136: mov         r8d,dword ptr [rsp+40h]
+  000000014095513B: test        r8d,r8d
+  000000014095513E: je          00000001409552A3
+  0000000140955144: mov         rdx,qword ptr [rsp+30h]
+  0000000140955149: nop         dword ptr [rax+0000000000000000h]
+  0000000140955150: mov         rbx,qword ptr [rdx+rcx*8]
+  0000000140955154: cmp         dword ptr [rbx+6Ch],1
+  0000000140955158: je          0000000140955166
+  000000014095515A: inc         ecx
+  000000014095515C: cmp         ecx,r8d
+  000000014095515F: jb          0000000140955150
+  0000000140955161: jmp         00000001409552A8
+  0000000140955166: mov         rcx,qword ptr [000000014316E198h]
+  000000014095516D: mov         rax,qword ptr [rcx]
+  0000000140955170: call        qword ptr [rax+0000000000000308h]
+  0000000140955176: lea         rdx,[rbx+0000000000000118h]
+  000000014095517D: mov         r8b,1
+  0000000140955180: mov         rcx,rax
+  0000000140955183: call        0000000140E13DE0
+  0000000140955188: test        rax,rax
+  000000014095518B: je          00000001409552A3
+  0000000140955191: mov         rdx,qword ptr [rax]
+  0000000140955194: mov         rcx,rax
+  0000000140955197: call        qword ptr [rdx+48h]
+  000000014095519A: mov         rbp,rax
+  000000014095519D: test        rax,rax
+  00000001409551A0: je          00000001409552A3
+  00000001409551A6: mov         r15,qword ptr [rax+0000000000000128h]
+  00000001409551AD: test        r15,r15
+  00000001409551B0: je          00000001409552A3
+  00000001409551B6: mov         rdx,qword ptr [r15]
+  00000001409551B9: mov         rcx,r15
+  00000001409551BC: call        qword ptr [rdx+10h]
+  00000001409551BF: lea         rcx,[0000000143311C50h]
+  00000001409551C6: cmp         rax,rcx
+  00000001409551C9: jne         00000001409552A3
+  00000001409551CF: mov         r14,qword ptr [r15+78h]
+  00000001409551D3: test        r14,r14
+  00000001409551D6: je          00000001409552A3
+  00000001409551DC: mov         rcx,qword ptr [r14+48h]
+  00000001409551E0: mov         esi,0FFFFFFFFh
+  00000001409551E5: test        rcx,rcx
+  00000001409551E8: je          0000000140955204
+  00000001409551EA: mov         qword ptr [r14+48h],0
+  00000001409551F2: mov         eax,esi
+  00000001409551F4: lock xadd   dword ptr [rcx+8],eax
+  00000001409551F9: cmp         eax,1
+  00000001409551FC: jne         0000000140955204
+  00000001409551FE: mov         rax,qword ptr [rcx]
+
+  Summary
+
+     1744000 .text

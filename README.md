@@ -3,7 +3,8 @@
 Skyrim SE/AE向けのSKSEプラグインです。頭の材質がFaceGenからFaceGenRGBTintへ変わった後に残る、材質と描画パス／techniqueの不一致を補正します。
 作者の環境（Skyrim 1.5.97、Racemenu 0.4.16）でCTDが解消したことを確認済み。
 
-**現行版 0.3.2 は RaceMenu b7 向けに追加修正した試験版です。CTDが発生しなくなるはずですが作者はRaceMenu b7を使っていない為、動作未確認です。**
+**現行版 0.3.3 は、顔色の再計算時（死亡時など）のCTD対策を追加した試験版です。ゲーム内での動作は未確認です。**
+**0.3.2で追加したRaceMenu b7向けの修正も、作者はRaceMenu b7を使っていない為、動作未確認です。**
 
 - 説明・対象ランタイム・導入方法: [FaceGen RGBTint Pass Fix_README.md](FaceGen%20RGBTint%20Pass%20Fix_README.md)
 - ビルド手順: [Source/FaceGen RGBTint Pass Fix_BUILD.md](Source/FaceGen%20RGBTint%20Pass%20Fix_BUILD.md)

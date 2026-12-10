@@ -1,10 +1,46 @@
-# FaceGen RGBTint Pass Fix 0.3.2 — RaceMenu b7試験対策
+# FaceGen RGBTint Pass Fix 0.3.3 — 顔色の再計算時のCTD対策
 
-**0.3.1適用後の新しいCTDに対応し、材質デストラクターも修復対象へ追加しました。ゲーム内の修復実行・CTD解消は未確認です。**
+**顔の材質がRGBTintのときに、顔色の再計算（`Game.UpdateTintMaskColors`）でCTDする問題に対応しました。ゲーム内での動作は未確認です。**
 
 MO2でのMOD名: houseCARL - FaceGen RGBTint Pass Fix SE-AE Runtime Support
 
-## 0.3.2の修正
+## 0.3.3の修正
+
+### 症状と原因
+
+PamaDeadlyFurnitureのオーブンなどがRaceMenu（NiOverride）で顔に肌色を設定すると、顔の材質がFaceGenからFaceGenRGBTintへ入れ替わります。
+その状態で `Game.UpdateTintMaskColors()` が呼ばれると、ゲーム本体の顔色更新処理（Address Library: SE 51521 / AE 52396）が材質の種類を確かめずに「Player face tint」テクスチャを書き込みます。
+RGBTint材質では、その位置に肌色の数値が入っています。ゲームはこの数値を古いテクスチャとして解放しようとして、CTDします。
+報告されたクラッシュログ（1.6.1170）の壊れたポインター値 `0x3F5DDDDE3F5DDDDE` は、肌色の数値 0.8667 が2つ並んだものでした。
+
+### 対策
+
+- この顔色更新処理の入口にフックを追加しました。
+- プレイヤーの顔の材質がRGBTintのときは、テクスチャを書き込みません。代わりに、プレイヤーのNPCレコードの肌色を材質の色に設定します。
+- 顔の材質が通常のFaceGenなら、元の処理をそのまま実行します。
+- この間、顔は肌色1色で表示されます。メイクや汚れなどの模様は、RGBTint材質では表示できません。
+- 顔の3Dが作り直されると（ロード、セル移動、RaceMenuを開いたときなど）、通常の材質と模様に戻ります。
+- 起動時に、関数の先頭命令と書き込み命令の並びを確認します。想定と違う場合はこの対策だけを無効にし（`TINT_GUARD_INACTIVE`）、従来の補正は動作を続けます。
+
+### 確認するログ
+
+- `START version=0.3.3 runtime=...`: 新版の読み込み。
+- `TINT_GUARD_ACTIVE prologueBytes=...`: 今回の対策の設置成功。
+- `TINT_GUARD_INACTIVE ...`: 対象のコードが想定と違うため、今回の対策は設置していません。
+- `TINT_UPDATE_GUARD skipped face texture store ...`: 実際にテクスチャの書き込みを止め、肌色を設定した記録。
+- `DATA_LOADED active=true tintGuard=true`: 従来の補正と今回の対策が両方有効。
+
+### 0.3.3の検証状況
+
+- MSVC x64 RelWithDebInfoで実際にビルドしました。
+- WindowsでのDLL読み込み、SKSEエクスポート、0.3.3のメタデータ、23ランタイムの模擬Query検査に合格しました。
+- 1.6.1170のクラッシュログと、1.6.1130の実行ファイルの同じ関数（RVA 0x954F30）を照合しました。クラッシュした命令は、どちらの版でも関数先頭から+0x141の `lock xadd` です。
+- 1.6.1130では、先頭命令の判定と書き込み命令のパターン一致を静的に確認しました（`Validation/tint-guard-check-1.6.1130.txt`）。
+- ID 52396は1.6.353 / 1.6.629 / 1.6.1130 / 1.6.1170 / 1.6.1179 / 1.7.99、SEのID 51521は1.5.97のデータベースに存在します。
+- **1.6.1130以外の実行ファイルでは、先頭命令を確認していません。SE 1.5.97の実行ファイルは暗号化されていて解析できませんでした。先頭命令が想定と違う版では、今回の対策は自動で無効になります。**
+- **ゲーム内でのフック設置、CTDの回避、顔の色の表示は未確認です。**
+
+## 0.3.2の修正（RaceMenu b7試験対策、継続）
 
 0.3.1のログでは6箇所の修復成功を確認できましたが、その後RaceMenu b7の材質デストラクターでクラッシュしていました。
 このデストラクターはDLL先頭8バイトを関数ポインターとして呼び出しています。DLLの実データ値 `0x0000000300905A4D` と、新しいクラッシュ先が完全に一致しました。
@@ -19,19 +55,19 @@ MO2でのMOD名: houseCARL - FaceGen RGBTint Pass Fix SE-AE Runtime Support
 
 ## 導入と試験
 
-ゲームを終了し、0.3.1を含む旧版の本MODを無効にして、このZIPへ置き換えてください。RaceMenuはそのまま使用します。
+ゲームを終了し、0.3.2以前の本MODを無効にして、このZIPへ置き換えてください。RaceMenuはそのまま使用します。
 次のログを確認し、同じ場面で再現試験してください。
 
-- `START version=0.3.2 runtime=...`: 新版の読み込み。
+- `START version=0.3.3 runtime=...`: 新版の読み込み。
 - `RACEMENU_B7_SLOT slot=0 ...`: デストラクターの置換先。
 - `RACEMENU_B7_REPAIRED count=7 includes deleting destructor`: 新しい7箇所の修復成功。
 - `RACEMENU_B7_SKIP`: 対象外またはDLL構成が不一致。
 - `RACEMENU_B7_INACTIVE`: 置換元検査や書き込みの失敗。
 - `ACTIVE` / `DATA_LOADED active=true` は従来の描画フック設置を示し、材質修復成功の判定とは別です。
 
-再発した場合は、0.3.2のプラグインログと新しいクラッシュログを確認してください。
+再発した場合は、0.3.3のプラグインログと新しいクラッシュログを確認してください。
 
-## 検証状況
+## 0.3.2の検証状況
 
 - MSVC x64 RelWithDebInfoで実際にビルド。
 - WindowsのDLL読み込み、SKSEエクスポート、0.3.2メタデータ、23ランタイムの模擬Query検査に合格。
@@ -120,7 +156,7 @@ arrayQueue、renderPassList、lastRenderPassStateへの追加アクセスは行�
 通常のログ場所は `Documents/My Games/Skyrim Special Edition/SKSE/` です。GOGでは別のゲーム用フォルダになる場合があります。
 
 - `skse64.log`: FaceGenTintPassFixの `loaded correctly` を確認。
-- `FaceGenTintPassFix-<pid>.log`: `START version=0.3.2 runtime=...` を確認。
+- `FaceGenTintPassFix-<pid>.log`: `START version=0.3.3 runtime=...` を確認。
 - `ACTIVE runtime=...` と `DATA_LOADED active=true`: フック設置成功。
 - `TECHNIQUE_REPAIR` / `PASS_RETARGET`: 対象の不一致を検出し補正した記録。
 - `INACTIVE`: フック設置失敗。
