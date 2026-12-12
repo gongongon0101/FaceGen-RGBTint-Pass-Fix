@@ -47,3 +47,5 @@ vcpkgのbaselineは固定していないため、新規取得時は依存パッ�
 0.3.2: same build procedure. Added deleting-destructor slot 0 and per-slot rollback originals. See Validation/RaceMenu_b7_CTD_followup.md.
 
 0.3.3: same build procedure. SKSE::Init now reserves a 128-byte trampoline for the UpdatePlayerTints entry hook (SE 51521 / AE 52396). See Validation/tint-guard-check-1.6.1130.txt.
+
+0.3.4: same build procedure. The RaceMenu 0.5.0.0-beta repair (formerly called b7) now runs on every AE runtime (REL::Module::IsAE) instead of 1.7.99/1.7.104 only; log tags renamed to RACEMENU_050BETA_*.

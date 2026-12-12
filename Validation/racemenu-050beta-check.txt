@@ -1,0 +1,6 @@
+﻿SHA256=35CD7D6E62A878AA86E600E7DB80E5E1CE45B584EA2C93398486FBE97FBBC27C
+PASS: all 14 original RaceMenu 0.5.0.0-beta vtable entries verified; destructor indirect call reads PE header; 0.3.4 covers destructor plus six zero-RVA slots and retains per-slot rollback. This is static verification, not a game execution test.
+Header/crash target: 0x0000000300905A4D
+Unaffected slots 3/5/7/8/9/A/B were disassembled: native-base-material delegation or constant lighting type; no PE-header call found in those wrappers.
+Game-side methods reached by those wrappers remain untested.
+Tester crash on 1.6.1170 with RaceMenu 0.5.0.0-beta (crash- .3.3 fix.log / DumpDiver - .3.3 fix.txt): executed address = skee64.dll module base (0x7FFE78360000), RAX = skee64.dll+0x654D50, caller skee64.dll+0x2AE1D5 SetShaderProperty -> BSShaderProperty::SetMaterial. Same failure as the 1.7.104 report; 0.3.3 skipped the repair because the runtime gate allowed only 1.7.99/1.7.104.

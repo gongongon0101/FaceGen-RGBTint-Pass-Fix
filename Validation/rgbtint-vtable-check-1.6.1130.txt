@@ -1,0 +1,16 @@
+﻿runtime=1.6.1130.0 id=254751 rva=0x1AACE20 rtti=.?AVBSLightingShaderMaterialFacegenTint@@
+  slot 0: rva=0x14B43B0 executable=True
+  slot 1: rva=0x14B2380 executable=True
+  slot 2: rva=0x14B2410 executable=True
+  slot 3: rva=0x14AEE80 executable=True
+  slot 4: rva=0x14B2460 executable=True
+  slot 5: rva=0x14AF220 executable=True
+  slot 6: rva=0x14B24B0 executable=True
+  slot 7: rva=0x4AD540 executable=True
+  slot 8: rva=0x14AF230 executable=True
+  slot 9: rva=0x14AF360 executable=True
+  slot A: rva=0x14AF410 executable=True
+  slot B: rva=0x14AF4E0 executable=True
+  slot C: rva=0x14B24C0 executable=True
+  slot D: rva=0x14B2500 executable=True
+PASS - static check only

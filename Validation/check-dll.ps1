@@ -30,7 +30,7 @@ public static class PluginCheck {
             var queryPtr = GetProcAddress(module,"SKSEPlugin_Query");
             Require(version != IntPtr.Zero && loadPtr != IntPtr.Zero && queryPtr != IntPtr.Zero,"Missing export");
             Require(Marshal.ReadInt32(version,0)==1,"Unexpected metadata version");
-            Require(Marshal.ReadInt32(version,4)==Pack(0,3,3),"Unexpected plugin version");
+            Require(Marshal.ReadInt32(version,4)==Pack(0,3,4),"Unexpected plugin version");
             Require(Marshal.PtrToStringAnsi(IntPtr.Add(version,8))=="FaceGenTintPassFix","Wrong plugin name");
             Require((Marshal.ReadInt32(version,0x304)&1)==1,"Wrong struct compatibility");
             Require((Marshal.ReadInt32(version,0x308)&1)==1,"Address Library flag missing");
@@ -41,7 +41,7 @@ public static class PluginCheck {
             Require(query(fake,info),"Query failed");
             Require(Marshal.ReadInt32(info,0)==1,"Wrong Query info version");
             Require(Marshal.PtrToStringAnsi(Marshal.ReadIntPtr(info,8))=="FaceGenTintPassFix","Wrong Query name");
-            Require(Marshal.ReadInt32(info,16)==Pack(0,3,3),"Wrong Query version");
+            Require(Marshal.ReadInt32(info,16)==Pack(0,3,4),"Wrong Query version");
             Marshal.WriteInt32(fake,4,Pack(1,6,1170));
             Require(query(fake,info),"AE Query failed");
             foreach(var runtime in new[]{
@@ -66,7 +66,7 @@ public static class PluginCheck {
             Marshal.WriteInt32(fake,12,1);
             Require(!query(fake,info),"Editor Query accepted");
             Require(!load(fake),"Editor accepted");
-            return "PASS: Windows DLL load, three SKSE exports, 0.3.3 metadata, Address Library v5 flags, 23 runtime Queries, null/editor/unsupported-runtime rejection. Supported-runtime game initialization and rendering were NOT executed.";
+            return "PASS: Windows DLL load, three SKSE exports, 0.3.4 metadata, Address Library v5 flags, 23 runtime Queries, null/editor/unsupported-runtime rejection. Supported-runtime game initialization and rendering were NOT executed.";
         } finally {
             Marshal.FreeHGlobal(fake); Marshal.FreeHGlobal(info); FreeLibrary(module);
         }

@@ -1,8 +1,48 @@
-# FaceGen RGBTint Pass Fix 0.3.3 — 顔色の再計算時のCTD対策
+# FaceGen RGBTint Pass Fix 0.3.4 — RaceMenu 0.5.0.0-betaの対策を1.6系へ拡大
 
-**顔の材質がRGBTintのときに、顔色の再計算（`Game.UpdateTintMaskColors`）でCTDする問題に対応しました。ゲーム内での動作は未確認です。**
+**RaceMenu 0.5.0.0-betaの材質まわりのCTD対策を、1.7.99 / 1.7.104に加えて1.6系のAEでも動くようにしました。1.6系でのゲーム内動作は未確認です。**
 
 MO2でのMOD名: houseCARL - FaceGen RGBTint Pass Fix SE-AE Runtime Support
+
+## 0.3.4の修正
+
+### 背景
+
+1.6.1170のテスト報告で、次の2点が分かりました。
+- RaceMenu 0.4.20と0.3.3の組み合わせでは、PamaDeadlyFurnitureのオーブンからスパイクで死ぬ場面でもCTDしませんでした。0.3.3の顔色の再計算時のCTD対策は機能しています。
+- RaceMenu 0.5.0.0-betaに替えると、オーブンで肌の色が変わる途中でCTDしました。
+
+このCTDは、1.7.104で報告されていたものと同じでした。RaceMenu 0.5.0.0-betaの材質テーブル（`skee64.dll+0x654D50`）の、中身が空のスロットを呼んでいます。
+0.3.2から入っている対策は1.7.99 / 1.7.104でしか動かない条件だったため、1.6.1170では実行されていませんでした。
+RaceMenu 0.5.0.0-betaはAE用のAddress Library（`versionlib-*.bin`）を読むので、1.6系のAEでも動作し、同じ不具合が起きます。
+
+### 変更内容
+
+- RaceMenu 0.5.0.0-beta向けの修復を、AEのすべての対応ランタイム（1.6.317〜1.7.104）で行うようにしました。SEでは行いません。
+- 安全条件は従来どおりです。`skee64.dll` のビルド日時、サイズ、14スロットすべてが0.5.0.0-betaと一致したときだけ修復します。
+- ログの名前を `RACEMENU_B7_*` から `RACEMENU_050BETA_*` に変更しました。
+- 0.3.3の顔色の再計算時のCTD対策と、従来の描画補正は変更していません。
+
+### 確認するログ
+
+- `START version=0.3.4 runtime=...`: 新版の読み込み。
+- `RACEMENU_050BETA_REPAIRED count=7 includes deleting destructor`: RaceMenu 0.5.0.0-betaの修復成功。
+- `RACEMENU_050BETA_SKIP ...`: SE、RaceMenu未導入、またはDLLが0.5.0.0-betaと一致しないため、修復していません。
+- `RACEMENU_050BETA_INACTIVE ...`: ゲーム側の置換元の検査、または書き込みに失敗。
+- `TINT_GUARD_ACTIVE` / `TINT_UPDATE_GUARD ...`: 0.3.3の顔色の再計算時のCTD対策。
+
+### 0.3.4の検証状況
+
+- MSVC x64 RelWithDebInfoで実際にビルドしました。
+- WindowsでのDLL読み込み、SKSEエクスポート、0.3.4のメタデータ、23ランタイムの模擬Query検査に合格しました。
+- Nexusで公開されている `RaceMenu Anniversary Edition v0-5-0-0` の `skee64.dll` は、以前調べたファイルとSHA256まで同じでした（`35cd7d6e…`）。
+- そのDLLで、14スロットと不正なデストラクターを静的に再確認しました（`Validation/racemenu-050beta-check.txt`）。
+- 1.6.1170のテスト報告のクラッシュ箇所が、1.7.104のときと同じであることを照合しました。
+- 修復に使うゲーム側のRGBTint材質テーブル（AE ID 254751）について、1.6.1130の実行ファイルで型情報 `BSLightingShaderMaterialFacegenTint` と、14スロットすべてが実行可能な関数であることを確認しました（`Validation/rgbtint-vtable-check-1.6.1130.txt`）。
+- AE ID 254751は、1.6.353 / 1.6.629 / 1.6.1130 / 1.6.1170 / 1.6.1179 / 1.7.99のデータベースに存在します。
+- **1.6系でのゲーム内での修復実行とCTDの解消は未確認です。1.6.1130以外の実行ファイルでは、ゲーム側の材質テーブルの中身を確認していません（起動時には、各スロットがゲーム本体内の実行可能な関数であることを検査します）。**
+
+Validation内の `RaceMenu_b7_*` などのファイルは過去の調査記録で、b7は0.5.0.0-betaの公開前の呼び名です。
 
 ## 0.3.3の修正
 
@@ -24,7 +64,7 @@ RGBTint材質では、その位置に肌色の数値が入っています。ゲ�
 
 ### 確認するログ
 
-- `START version=0.3.3 runtime=...`: 新版の読み込み。
+- `START version=0.3.4 runtime=...`: 新版の読み込み。
 - `TINT_GUARD_ACTIVE prologueBytes=...`: 今回の対策の設置成功。
 - `TINT_GUARD_INACTIVE ...`: 対象のコードが想定と違うため、今回の対策は設置していません。
 - `TINT_UPDATE_GUARD skipped face texture store ...`: 実際にテクスチャの書き込みを止め、肌色を設定した記録。
@@ -40,14 +80,14 @@ RGBTint材質では、その位置に肌色の数値が入っています。ゲ�
 - **1.6.1130以外の実行ファイルでは、先頭命令を確認していません。SE 1.5.97の実行ファイルは暗号化されていて解析できませんでした。先頭命令が想定と違う版では、今回の対策は自動で無効になります。**
 - **ゲーム内でのフック設置、CTDの回避、顔の色の表示は未確認です。**
 
-## 0.3.2の修正（RaceMenu b7試験対策、継続）
+## 0.3.2の修正（RaceMenu 0.5.0.0-beta対策、継続）
 
-0.3.1のログでは6箇所の修復成功を確認できましたが、その後RaceMenu b7の材質デストラクターでクラッシュしていました。
+0.3.1のログでは6箇所の修復成功を確認できましたが、その後RaceMenu 0.5.0.0-betaの材質デストラクターでクラッシュしていました。
 このデストラクターはDLL先頭8バイトを関数ポインターとして呼び出しています。DLLの実データ値 `0x0000000300905A4D` と、新しいクラッシュ先が完全に一致しました。
 
 0.3.2では、前回の6スロットにデストラクター（slot 0）を加えた7スロットを、ゲーム本体の同じRGBTint材質の関数に置き換えます。失敗時は各スロット固有の元の値へ戻します。
 
-- 対象はSkyrim 1.7.99 / 1.7.104と、確認済みRaceMenu 0.5.0.0 b7の組み合わせ。
+- 0.3.2 / 0.3.3の対象はSkyrim 1.7.99 / 1.7.104と、確認済みRaceMenu 0.5.0.0-betaの組み合わせ（0.3.4でAE全体に拡大）。
 - RaceMenuのPE情報と14スロットすべてが一致した場合だけ適用。
 - 置換元はAddress Libraryで解決し、ゲーム本体内の実行可能な関数であることを検査。
 - 残る7スロットは逆アセンブルで確認し、同じPEヘッダー呼び出しは見つかりませんでした。呼び出し先まで含めたゲーム内動作は未検証です。
@@ -55,23 +95,23 @@ RGBTint材質では、その位置に肌色の数値が入っています。ゲ�
 
 ## 導入と試験
 
-ゲームを終了し、0.3.2以前の本MODを無効にして、このZIPへ置き換えてください。RaceMenuはそのまま使用します。
+ゲームを終了し、0.3.3以前の本MODを無効にして、このZIPへ置き換えてください。RaceMenuはそのまま使用します。
 次のログを確認し、同じ場面で再現試験してください。
 
-- `START version=0.3.3 runtime=...`: 新版の読み込み。
-- `RACEMENU_B7_SLOT slot=0 ...`: デストラクターの置換先。
-- `RACEMENU_B7_REPAIRED count=7 includes deleting destructor`: 新しい7箇所の修復成功。
-- `RACEMENU_B7_SKIP`: 対象外またはDLL構成が不一致。
-- `RACEMENU_B7_INACTIVE`: 置換元検査や書き込みの失敗。
+- `START version=0.3.4 runtime=...`: 新版の読み込み。
+- `RACEMENU_050BETA_SLOT slot=0 ...`: デストラクターの置換先。
+- `RACEMENU_050BETA_REPAIRED count=7 includes deleting destructor`: 新しい7箇所の修復成功。
+- `RACEMENU_050BETA_SKIP`: 対象外またはDLL構成が不一致。
+- `RACEMENU_050BETA_INACTIVE`: 置換元検査や書き込みの失敗。
 - `ACTIVE` / `DATA_LOADED active=true` は従来の描画フック設置を示し、材質修復成功の判定とは別です。
 
-再発した場合は、0.3.3のプラグインログと新しいクラッシュログを確認してください。
+再発した場合は、0.3.4のプラグインログと新しいクラッシュログを確認してください。
 
 ## 0.3.2の検証状況
 
 - MSVC x64 RelWithDebInfoで実際にビルド。
 - WindowsのDLL読み込み、SKSEエクスポート、0.3.2メタデータ、23ランタイムの模擬Query検査に合格。
-- 実RaceMenu b7の14スロットと、デストラクターの不正な間接呼び出しを静的検証。
+- 実RaceMenu 0.5.0.0-betaの14スロットと、デストラクターの不正な間接呼び出しを静的検証。
 - DLLヘッダー値と新しいクラッシュ先の一致を検証。
 - 1.7.99の追加材質vtable ID 254751は前回データベースで確認済み。
 - **1.7.104での0.3.2実行、デストラクター置換、顔の描画、CTD解消は今回未確認。**
@@ -156,7 +196,7 @@ arrayQueue、renderPassList、lastRenderPassStateへの追加アクセスは行�
 通常のログ場所は `Documents/My Games/Skyrim Special Edition/SKSE/` です。GOGでは別のゲーム用フォルダになる場合があります。
 
 - `skse64.log`: FaceGenTintPassFixの `loaded correctly` を確認。
-- `FaceGenTintPassFix-<pid>.log`: `START version=0.3.3 runtime=...` を確認。
+- `FaceGenTintPassFix-<pid>.log`: `START version=0.3.4 runtime=...` を確認。
 - `ACTIVE runtime=...` と `DATA_LOADED active=true`: フック設置成功。
 - `TECHNIQUE_REPAIR` / `PASS_RETARGET`: 対象の不一致を検出し補正した記録。
 - `INACTIVE`: フック設置失敗。
